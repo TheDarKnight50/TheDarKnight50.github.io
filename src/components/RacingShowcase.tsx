@@ -1,109 +1,142 @@
-import { Flag, Gauge, Trophy, Video } from 'lucide-react';
+import { Flag, Gauge, Trophy } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 export function RacingShowcase() {
   return (
-    <section id="racing" className="py-20 border-t border-slate-800/70">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">
-            <Flag className="w-4 h-4" />
-            Physical Autonomy on Track
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-            IIT Bombay Racing Driverless
-          </h2>
-          <p className="text-slate-400 mt-2 max-w-2xl">
-            Chief Autonomous Systems Officer &amp; Team Lead · Leading the Level 4 autonomous EV division among 100+ engineers.
-          </p>
-        </div>
-
-        {/* Hero Car Feature Card with Background Image */}
-        <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 mb-8">
+    <section className="pb-16">
+      {/* Full-Bleed Animated Track Motion Hero (Car Running in Background) */}
+      <div className="relative overflow-hidden border-b border-white/10 bg-[#070708]">
+        {/* Animated moving car background */}
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-40 animate-track-pan pointer-events-none"
+          style={{ backgroundImage: `url(${PROFILE.racingEtherionPath})` }}
+        />
+        {/* Dynamic speed-streak telemetry lines */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute top-[22%] left-0 w-72 h-[1px] bg-gradient-to-r from-transparent via-[#ff8a3d] to-transparent animate-speed-streak" />
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-35"
-            style={{ backgroundImage: `url(${PROFILE.racingHeroPath})` }}
+            className="absolute top-[64%] left-0 w-96 h-[1px] bg-gradient-to-r from-transparent via-[#ffa96b] to-transparent animate-speed-streak"
+            style={{ animationDelay: '1.1s' }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/40" />
+          <div
+            className="absolute top-[82%] left-0 w-56 h-[1px] bg-gradient-to-r from-transparent via-[#ff6b1a] to-transparent animate-speed-streak"
+            style={{ animationDelay: '0.5s' }}
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#070708] via-[#070708]/80 to-[#070708]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070708] via-transparent to-[#070708]/60" />
 
-          <div className="relative z-10 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-mono">
-                <Trophy className="w-3.5 h-3.5" />
-                1st Place Overall &amp; Driverless Champion — FS Portugal ’26
-              </div>
-
-              <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
-                First Indian Team in History to Win an International Formula Student Competition
-              </h3>
-
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Track testing proved that offline models fail at racing speeds when CPU–GPU copies stall or cameras drop out. I re-engineered the perception &amp; control stack around embedded Jetson realities: zero-copy LiDAR–Camera fusion (85 ms → 18 ms), TensorRT YOLOv11 (3.2 ms/frame), Ceres GraphSLAM (-30% runtime), CasADi nonlinear MPC (20%+ faster laps), and a &lt;150 ms LiDAR-only failsafe.
-              </p>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-                <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
-                  <div className="text-lg font-bold font-mono text-cyan-300">FS Portugal ’26</div>
-                  <div className="text-xs text-slate-400 mt-0.5">1st Overall &amp; Driverless</div>
-                </div>
-                <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
-                  <div className="text-lg font-bold font-mono text-cyan-300">FSAI UK ’25</div>
-                  <div className="text-xs text-slate-400 mt-0.5">4th Overall / 25+ Teams</div>
-                </div>
-                <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 col-span-2 sm:col-span-1">
-                  <div className="text-lg font-bold font-mono text-cyan-300">Silverstone Pitch</div>
-                  <div className="text-xs text-slate-400 mt-0.5">3rd Business · 4th Real World AI</div>
-                </div>
-              </div>
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff8a3d]/15 border border-[#ff8a3d]/50 text-[#ffa96b] text-xs font-mono">
+              <Trophy className="w-3.5 h-3.5" />
+              1st Place Overall &amp; Driverless Champion — FS Portugal ’26
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950/90 shadow-2xl">
-                <img
-                  src={PROFILE.racingHeroPath}
-                  alt="IIT Bombay Racing Driverless EV"
-                  className="w-full h-56 sm:h-64 object-cover"
-                />
-                <div className="p-3.5 flex items-center justify-between text-xs font-mono text-slate-400 border-t border-slate-800">
-                  <span className="flex items-center gap-1.5">
-                    <Gauge className="w-3.5 h-3.5 text-cyan-400" />
-                    IIT Bombay Racing Driverless
-                  </span>
-                  <span>Level 4 Stack</span>
-                </div>
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
+              IIT Bombay Racing <span className="text-[#ff8a3d]">Driverless</span>
+            </h1>
+
+            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Chief Autonomous Systems Officer &amp; Team Lead. Leading the Level 4 autonomous EV division among 100+ engineers — the first Indian team in history to win an international Formula Student competition.
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+              <div className="rounded-xl bg-[#0e0e11]/90 border border-white/10 p-3.5">
+                <div className="text-lg font-bold font-mono text-[#ffa96b]">FS Portugal ’26</div>
+                <div className="text-xs text-zinc-400 mt-0.5">1st Overall &amp; Driverless</div>
+              </div>
+              <div className="rounded-xl bg-[#0e0e11]/90 border border-white/10 p-3.5">
+                <div className="text-lg font-bold font-mono text-[#ffa96b]">FSAI UK ’25</div>
+                <div className="text-xs text-zinc-400 mt-0.5">4th Overall / 25+ Teams</div>
+              </div>
+              <div className="rounded-xl bg-[#0e0e11]/90 border border-white/10 p-3.5 col-span-2 sm:col-span-1">
+                <div className="text-lg font-bold font-mono text-[#ffa96b]">Silverstone Pitch</div>
+                <div className="text-xs text-zinc-400 mt-0.5">3rd Business · 4th Real World AI</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#0e0e11] shadow-2xl">
+              <img
+                src={PROFILE.racingHeroPath}
+                alt="IIT Bombay Racing Driverless EV"
+                className="w-full h-60 sm:h-72 object-cover"
+              />
+              <div className="p-3.5 flex items-center justify-between text-xs font-mono text-zinc-400 border-t border-white/10">
+                <span className="flex items-center gap-1.5 text-zinc-200">
+                  <Gauge className="w-3.5 h-3.5 text-[#ff8a3d]" />
+                  18 ms Fusion · 3.2 ms YOLOv11
+                </span>
+                <span className="text-[#ffa96b]">Level 4 Stack</span>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Media & Track Footage Ready Slot */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 flex flex-col justify-between">
-            <div>
-              <div className="text-xs font-mono text-cyan-400 mb-1">PAPER FIGURE · IROS ’27 TARGET</div>
-              <h4 className="text-lg font-bold text-slate-100 mb-2">
-                LiDAR-Only Cone Detection &amp; Color Classification
-              </h4>
-              <p className="text-xs text-slate-400 mb-4">
-                Five-stage point-cloud pipeline (Patchwork++, DBSCAN, PCA, intensity filtering, ONNX CNN) achieving 94% classification accuracy without camera input.
-              </p>
-            </div>
+      {/* Cars & Paper Figure Gallery */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#ff8a3d] mb-3">
+          <Flag className="w-4 h-4" />
+          Vehicles &amp; On-Track Perception
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
+          IITB Racing Fleet &amp; LiDAR-Only Paper Figure
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0e0e11]">
             <img
-              src={PROFILE.racingDiagramPath}
-              alt="LiDAR-Only Perception Pipeline Diagram"
-              className="w-full h-52 object-contain rounded-xl bg-white p-2 border border-slate-800"
+              src={PROFILE.racingEtherionPath}
+              alt="IIT Bombay Racing Etherion"
+              className="w-full h-52 object-cover"
             />
+            <div className="p-4 border-t border-white/10">
+              <div className="font-semibold text-white text-sm">Etherion EV</div>
+              <div className="text-xs text-zinc-400 mt-0.5">Carbon-fiber monocoque electric racecar</div>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-6 flex flex-col items-center justify-center text-center">
-            <div className="p-3.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 mb-4">
-              <Video className="w-6 h-6" />
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0e0e11]">
+            <img
+              src={PROFILE.racingOrcaPath}
+              alt="IIT Bombay Racing Orca"
+              className="w-full h-52 object-cover"
+            />
+            <div className="p-4 border-t border-white/10">
+              <div className="font-semibold text-white text-sm">Orca EV Platform</div>
+              <div className="text-xs text-zinc-400 mt-0.5">Formula Student electric testbed</div>
             </div>
-            <h4 className="text-lg font-bold text-slate-100">Track Runs &amp; Onboard Video Gallery</h4>
-            <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-sm leading-relaxed">
-              Ready for your FS Portugal ’26 &amp; Silverstone onboard camera/RViz recordings. Drop <code className="text-cyan-300">.mp4</code> clips or track photos into <code className="text-cyan-300">public/assets/</code> to display them here.
-            </p>
           </div>
+
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#0e0e11]">
+            <img
+              src={PROFILE.racingHeroPath}
+              alt="IIT Bombay Racing Driverless"
+              className="w-full h-52 object-cover"
+            />
+            <div className="p-4 border-t border-white/10">
+              <div className="font-semibold text-white text-sm">Driverless Autonomous Stack</div>
+              <div className="text-xs text-zinc-400 mt-0.5">LiDAR + Stereo + Jetson TensorRT + CasADi MPC</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-[#0e0e11] p-6">
+          <div className="text-xs font-mono text-[#ff8a3d] mb-1">PAPER FIGURE · IROS ’27 TARGET</div>
+          <h3 className="text-lg font-bold text-white mb-2">
+            LiDAR-Only Cone Detection &amp; Color Classification Pipeline
+          </h3>
+          <p className="text-xs sm:text-sm text-zinc-400 mb-4">
+            Five-stage point-cloud pipeline (Patchwork++, DBSCAN, PCA, intensity filtering, ONNX CNN + curve-fit fallback) achieving 94% classification accuracy in &lt;150 ms failsafe mode.
+          </p>
+          <img
+            src={PROFILE.racingFullPaperPath}
+            alt="LiDAR-Only Perception Pipeline Diagram"
+            className="w-full max-h-[420px] object-contain rounded-xl bg-white p-3 border border-white/10"
+          />
         </div>
       </div>
     </section>

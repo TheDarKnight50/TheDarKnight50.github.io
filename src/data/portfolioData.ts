@@ -8,7 +8,8 @@ export interface Publication {
   domain: 'Autonomous Systems' | 'Continual Learning' | 'Generative AI' | 'Optimization';
   summary: string;
   highlights: string[];
-  link?: string;
+  figure?: string;
+  figureCaption?: string;
   bibtex: string;
 }
 
@@ -51,8 +52,11 @@ export const PROFILE = {
   github: 'https://github.com/TheDarKnight50',
   githubHandle: 'TheDarKnight50',
   cvPath: '/assets/Aryan_Kayande_CV.pdf',
-  photoPath: '/assets/face.jpeg',
+  photoPath: '/assets/Full.jpeg',
   racingHeroPath: '/assets/iitbracing_driverless.png',
+  racingEtherionPath: '/assets/iitb_etherion.jpg',
+  racingOrcaPath: '/assets/iitb_orca.jpg',
+  racingFullPaperPath: '/assets/racing_full.png',
   racingDiagramPath: '/assets/racing_diagram.jpg',
   mission:
     'Building perception-first autonomous systems that unite real-time 3D scene understanding, continual adaptation under distribution shifts, and formal safety guarantees.',
@@ -99,6 +103,8 @@ export const PUBLICATIONS: Publication[] = [
       '97.3% on ImageNet-R (1.1% forgetting) & 96.4% on Permuted MNIST',
       '55.3% manifold purity with DINOv3 + FIGMN routing + LoRA adapters',
     ],
+    figure: '/assets/papers/devot_arch.png',
+    figureCaption: 'DeVOT Architecture: Frozen encoder, FIGMN routing, active LoRA adapters, and JKO proximal Wasserstein step.',
     bibtex: `@article{kayande2026devot,
   title={DeVOT: Decomposed Variational Optimal Transport for Task-Free Continual Learning},
   author={Kayande, Aryan and others},
@@ -121,6 +127,8 @@ export const PUBLICATIONS: Publication[] = [
       '0.9113 ROC-AUC on potency & 0.9884 ROC-AUC on P-gp toxicity risk',
       '0.25 Free-Bits KL loss preventing posterior collapse + AdaLN conditioning',
     ],
+    figure: '/assets/papers/cmos_landscape.png',
+    figureCaption: 'CMOS 3D latent-space optimization landscape & step-by-step molecular repair trajectory.',
     bibtex: `@article{kayande2026cmos,
   title={CMOS: Constrained Multi-Objective Optimisation System},
   author={Kayande, Aryan and others},
@@ -143,6 +151,8 @@ export const PUBLICATIONS: Publication[] = [
       '94% cone color classification accuracy with curve-fit fallback',
       'Validated on-track at Formula Student Portugal 2026 (1st Place Overall)',
     ],
+    figure: '/assets/racing_full.png',
+    figureCaption: 'LiDAR-only cone detection and intensity-based color classification pipeline.',
     bibtex: `@inproceedings{kayande2027lidar,
   title={IIT Bombay Racing Driverless: A LiDAR-Only Perception Pipeline for Cone Detection and Colour Classification in Autonomous Racing},
   author={Kayande, Aryan and others},
@@ -183,7 +193,7 @@ export const PIPELINES: PipelineSystem[] = [
     description:
       'Real-time Level 4 perception & planning stack running on embedded Jetson hardware. Toggle the sensor dropout simulation below to inspect the <150 ms hot-switch into LiDAR-only mode.',
     hasFailsafeDemo: true,
-    diagramImage: '/assets/racing_diagram.jpg',
+    diagramImage: '/assets/racing_full.png',
     stages: [
       {
         id: 'sensors',
@@ -276,6 +286,7 @@ export const PIPELINES: PipelineSystem[] = [
     context: 'Prof. Debabrata Maiti · CMTMC Lab · URA01 Award',
     description:
       'Biology-inspired continual learning framework using Decomposed Variational Optimal Transport to eliminate catastrophic forgetting without task boundaries.',
+    diagramImage: '/assets/papers/devot_arch.png',
     stages: [
       {
         id: 'dinov3',
@@ -326,6 +337,7 @@ export const PIPELINES: PipelineSystem[] = [
     context: 'Prof. Debabrata Maiti · DM–ML Lab (Bachelor’s Thesis)',
     description:
       'Continuous latent-space optimization with active molecular repair to balance drug potency against toxicity constraints.',
+    diagramImage: '/assets/papers/cmos_arch.png',
     stages: [
       {
         id: 'vae',

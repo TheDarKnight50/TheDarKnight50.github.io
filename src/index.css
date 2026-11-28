@@ -9,6 +9,8 @@
 
   body {
     font-family: var(--font-sans);
+    background-color: #070708;
+    color: #f4f4f2;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -20,31 +22,61 @@
   }
 }
 
-.bg-telemetry-grid {
+.bg-carbon-grid {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(255, 138, 61, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 138, 61, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
-.light-mode .bg-telemetry-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+@keyframes track-pan {
+  0% {
+    transform: scale(1.08) translate3d(-2%, 0, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-2%, 0, 0);
+  }
 }
 
-/* Custom subtle scrollbar */
+@keyframes speed-streak {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+.animate-track-pan {
+  animation: track-pan 18s ease-in-out infinite;
+}
+
+.animate-speed-streak {
+  animation: speed-streak 2.8s linear infinite;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.4);
+  background: #070708;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.3);
+  background: rgba(255, 138, 61, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.55);
+  background: rgba(255, 138, 61, 0.65);
 }
